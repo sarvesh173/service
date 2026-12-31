@@ -46,4 +46,3 @@ interface HermesApi {
     fun chatStream(sessionId: String, message: String): Flow<String>
     suspend fun cancelRun(sessionId: String): Boolean
 }
-EOF

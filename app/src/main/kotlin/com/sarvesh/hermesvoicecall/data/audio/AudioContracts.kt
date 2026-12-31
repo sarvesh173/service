@@ -45,4 +45,3 @@ data class AudioChunk(
     val payload: ByteArray,
     val complete: Boolean,
 )
-EOF
