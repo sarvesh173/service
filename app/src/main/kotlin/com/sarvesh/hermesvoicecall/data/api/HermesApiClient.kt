@@ -58,7 +58,7 @@ class HermesApiClient(
             val o = arr.getJSONObject(i)
             out.add(SessionSummary(
                 id = o.getString("id"),
-                title = o.optString("title", null),
+                title = o.optString("title").takeIf { it.isNotEmpty() && it != "null" },
                 updatedAt = o.optLong("updated_at", 0L),
                 messageCount = o.optInt("message_count", 0),
             ))
@@ -69,7 +69,7 @@ class HermesApiClient(
     override suspend fun getSession(id: String): SessionSummary {
         val c = open("/api/sessions/$id")
         val o = JSONObject(c.inputStream.bufferedReader().readText())
-        return SessionSummary(o.getString("id"), o.optString("title", null), o.optLong("updated_at", 0), o.optInt("message_count", 0))
+        return SessionSummary(o.getString("id"), o.optString("title").takeIf { it.isNotEmpty() && it != "null" }, o.optLong("updated_at", 0), o.optInt("message_count", 0))
     }
 
     override suspend fun getMessages(sessionId: String, offset: Int, limit: Int): List<ChatMessage> {
@@ -90,7 +90,7 @@ class HermesApiClient(
         val payload = JSONObject().apply { if (title != null) put("title", title) }.toString()
         c.outputStream.write(payload.toByteArray())
         val o = JSONObject(c.inputStream.bufferedReader().readText())
-        return SessionSummary(o.getString("id"), o.optString("title", null), o.optLong("updated_at", 0), 0)
+        return SessionSummary(o.getString("id"), o.optString("title").takeIf { it.isNotEmpty() && it != "null" }, o.optLong("updated_at", 0), 0)
     }
 
     override fun chatStream(sessionId: String, message: String): kotlinx.coroutines.flow.Flow<String> =
@@ -123,4 +123,3 @@ class HermesApiClient(
         c.responseCode in 200..299
     } catch (_: Exception) { false }
 }
-EOF
