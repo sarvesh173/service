@@ -21,4 +21,6 @@
 
 ## Reversibility
 Each module (audio, asr, translation, tts, hermes-api) is an interface; implementations swappable without touching callers.
-EOF
+
+## Benchmark harness
+`scripts/bench-build.sh` times a clean Kotlin compile as the primary build-perf benchmark; run before/after any toolchain change.
