@@ -14,7 +14,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
       - name: Strip local-only proxy settings
         run: sed -i '/systemProp.http/d' gradle.properties
       - name: Build debug APK
